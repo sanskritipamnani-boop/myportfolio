@@ -90,7 +90,7 @@ export default function ProjectPreview({ project, index }: ProjectPreviewProps) 
       <div className={styles.content}>
         <div className={styles.meta}>
           <span className={styles.categories}>
-            {project.title} / {project.categories.join(' · ')}
+            {project.categories.join(' · ')}
           </span>
         </div>
 
