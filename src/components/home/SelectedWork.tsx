@@ -69,7 +69,7 @@ export default function SelectedWork() {
             </div>
           ))}
         {isGrid && (
-          <div role="listitem" className={styles.listItem}>
+          <div role="listitem" className={`${styles.listItem} ${styles.seeMoreItem}`}>
             <SeeMoreCard />
           </div>
         )}

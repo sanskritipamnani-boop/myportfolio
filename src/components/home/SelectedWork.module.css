@@ -6,11 +6,12 @@
 }
 
 .header {
+  position: relative;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  gap: 1.5rem;
-  text-align: left;
+  text-align: center;
+  padding-inline: 96px; /* keeps the centred heading clear of the switch */
   margin-bottom: var(--space-8); /* 32px spacing before the projects list begins */
   width: 100%;
 }
@@ -24,7 +25,7 @@
   margin: 0;
   line-height: var(--leading-none);
   color: var(--color-text-primary);
-  text-align: left;
+  text-align: center;
 }
 
 .sectionLabel {
@@ -90,6 +91,10 @@
 
 /* Grid / list switch in the header's right corner */
 .viewToggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
   display: inline-flex;
   flex: 0 0 auto;
   gap: 2px;
@@ -135,6 +140,15 @@
 /* Phones only have room for one column, so the switch isn't needed */
 @media (max-width: 768px) {
   .viewToggle {
+    display: none;
+  }
+
+  .header {
+    padding-inline: 0;
+  }
+
+  /* No beaver card on phones: More Projects is right below anyway */
+  .seeMoreItem {
     display: none;
   }
 }

@@ -1,28 +1,17 @@
 .card {
   position: relative;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 100%;
   min-height: 320px;
   padding: clamp(1.5rem, 3vw, 2.5rem);
   border-radius: 16px;
-  border: none;
-  background-color: transparent;
   color: var(--color-text-primary);
   text-decoration: none;
   overflow: visible;
   box-sizing: border-box;
-}
-
-.card:hover .bubble {
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.09);
-}
-
-.bubble {
-  transition: box-shadow 0.3s ease;
 }
 
 .card:focus-visible {
@@ -30,36 +19,54 @@
   outline-offset: 4px;
 }
 
-/* Speech bubble, tail pointing down-right toward the beaver */
+/* Bubble, beaver and arrow kept together as one group */
+.scene {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    'bubble .'
+    'bubble beaver'
+    '.      arrow';
+  align-items: end;
+  column-gap: 4px;
+}
+
+/* Speech bubble, tail pointing right toward the beaver */
 .bubble {
+  grid-area: bubble;
   position: relative;
-  max-width: 340px;
-  padding: 1.25rem 1.5rem;
+  max-width: 300px;
+  padding: 1.1rem 1.35rem;
   border-radius: 20px;
   background-color: var(--color-bg-panel);
   border: 1px solid var(--color-border);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-  transform-origin: 85% 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.7rem;
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+  transition: box-shadow 0.3s ease;
 }
 
 .bubble::after {
   content: '';
   position: absolute;
-  right: 48px;
-  bottom: -11px;
-  width: 20px;
-  height: 20px;
+  right: -10px;
+  bottom: 26px;
+  width: 18px;
+  height: 18px;
   background-color: var(--color-bg-panel);
   border-right: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-border);
   transform: rotate(45deg);
 }
 
+.card:hover .bubble {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.09);
+}
+
 .bubbleText {
-  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -78,10 +85,9 @@
 }
 
 .beaver {
-  position: absolute;
-  right: clamp(1rem, 3vw, 2.5rem);
-  bottom: clamp(4.5rem, 8vw, 6.5rem); /* leaves room for the arrow below */
-  width: clamp(120px, 13vw, 180px);
+  grid-area: beaver;
+  display: block;
+  width: clamp(110px, 11vw, 160px);
   height: auto;
   pointer-events: none;
   transform-origin: 50% 100%;
@@ -94,10 +100,10 @@
 
 /* Arrow under the beaver, gently bobbing toward the section below */
 .arrow {
-  position: absolute;
-  right: calc(clamp(1rem, 3vw, 2.5rem) + clamp(120px, 13vw, 180px) * 0.55);
-  bottom: 0.25rem;
-  width: clamp(38px, 3.5vw, 52px);
+  grid-area: arrow;
+  justify-self: center;
+  width: clamp(36px, 3vw, 46px);
+  margin-top: 0.5rem;
   color: var(--color-text-secondary);
   pointer-events: none;
 }
@@ -120,20 +126,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .arrow svg { animation: none; }
-}
-
-@media (max-width: 768px) {
-  .card {
-    min-height: 340px;
-  }
-
-  .beaver {
-    width: 120px;
-    bottom: 4.5rem;
-  }
-
-  .arrow {
-    right: calc(clamp(1rem, 3vw, 2.5rem) + 66px);
-    width: 38px;
-  }
 }

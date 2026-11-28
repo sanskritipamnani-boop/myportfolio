@@ -280,3 +280,14 @@
 .projectGrid .meta {
   font-size: 13px;
 }
+
+/* Phones: show the tags only, not the title statement */
+@media (max-width: 768px) {
+  .statement {
+    display: none;
+  }
+
+  .meta {
+    margin-bottom: 0;
+  }
+}

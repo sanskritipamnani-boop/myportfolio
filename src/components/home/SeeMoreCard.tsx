@@ -22,19 +22,15 @@ export default function SeeMoreCard() {
 
   return (
     <a ref={cardRef} href="#more-projects" className={styles.card} onClick={handleClick}>
-      <motion.div
-        className={styles.bubble}
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.6, y: 12 }}
-        animate={inView || reduceMotion ? { opacity: 1, scale: 1, y: 0 } : undefined}
-        transition={{ type: 'spring', stiffness: 260, damping: 18, delay: reduceMotion ? 0 : 0.85 }}
-      >
+      <span className={styles.scene}>
+      <span className={styles.bubble}>
         <span className={styles.bubbleText}>
           See other projects and things I&apos;ve been up to
         </span>
         <span className={styles.bubbleCta}>
           Take a look <span aria-hidden="true">→</span>
         </span>
-      </motion.div>
+      </span>
 
       <motion.img
         src="/BEAVER.png"
@@ -72,6 +68,7 @@ export default function SeeMoreCard() {
           <path d="M12 94 L 26 110 L 38 92" />
         </svg>
       </motion.span>
+      </span>
     </a>
   );
 }
