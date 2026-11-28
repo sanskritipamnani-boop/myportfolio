@@ -81,12 +81,13 @@
 
 /* Big Bold Statement Title (matches descriptive copy in reference) */
 .statement {
+  font-family: var(--font-dm-sans);
   font-size: clamp(1.2rem, 1.8vw, 1.55rem); /* Scaled up statement title size */
-  font-weight: 500; /* Lighter font weight for a cleaner, modern monospace look */
+  font-weight: 500;
   line-height: 1.4;
   color: var(--color-text-primary);
   margin: 0;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .statementLink {
@@ -121,7 +122,7 @@
 }
 
 .categories {
-  font-family: var(--font-sans);
+  font-family: var(--font-dm-sans);
 }
 
 /* Case study link */
@@ -273,12 +274,13 @@
 }
 
 .projectGrid .statement {
-  font-size: clamp(0.95rem, 1.1vw, 1.1rem);
-  line-height: 1.5;
+  font-size: clamp(1.1rem, 1.45vw, 1.4rem); /* DM Sans reads smaller than mono at the same size */
+  line-height: 1.4;
+  max-width: 34em;
 }
 
 .projectGrid .meta {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* Phones: show the tags only, not the title statement */
