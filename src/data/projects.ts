@@ -40,8 +40,6 @@ export type Project = {
   number: string;
   title: string;
   description: string;
-  /** Phrases inside the description to highlight on the homepage card (in order) */
-  highlights?: string[];
   year: string;
   categories: string[];
   thumbnail: MediaType;
@@ -61,7 +59,6 @@ export const projects: Project[] = [
     number: '01',
     title: 'Planefold',
     description: "Designing Product strategy, visual direction and website design for Planefold’s new product line.",
-    highlights: ['Product strategy', 'visual direction', 'website design'],
     year: '2026',
     categories: ['Internship', 'D2C website', 'Design system'],
     thumbnail: {
@@ -98,7 +95,6 @@ export const projects: Project[] = [
     number: '02',
     title: 'Klenzaa',
     description: 'A 0→1 platform where rental hosts manage cleaning across their properties and book trusted cleaners.',
-    highlights: ['0→1 platform', 'book trusted cleaners'],
     year: '2025',
     categories: ['Freelance', 'Management platform + Marketplace'],
     thumbnail: {
@@ -134,7 +130,6 @@ export const projects: Project[] = [
     number: '03',
     title: 'Saheli',
     description: 'A research-led, voice-first mobile app that lowers the barrier for women starting gig work.',
-    highlights: ['voice-first', 'women starting gig work'],
     year: '2026',
     categories: ['Academic', 'Mobile app', 'User research'],
     thumbnail: {
