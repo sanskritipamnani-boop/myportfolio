@@ -130,10 +130,9 @@ export default function PixelatedThumbnail({
   const imageRef = useRef<HTMLImageElement | null>(null);
 
   const [isLoaded, setIsLoaded] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const currentPixelSizeRef = useRef(1);
-  const rAFRef = useRef<number | null>(null);
+  // Canvas is shown while the cover is still pixelated; hidden once fully sharp
+  const [isPixelated, setIsPixelated] = useState(true);
+  const lastPixelSizeRef = useRef<number | null>(null);
 
   useEffect(() => {
     const img = new Image();
@@ -226,57 +225,54 @@ export default function PixelatedThumbnail({
     }
   };
 
-  // Hover animation loop: transitions between sharp and pixelated effect
+  // Scroll-linked reveal: blocky when the cover enters at the bottom of the screen,
+  // fully sharp by the time its top reaches ~45% up the screen. Reverses when scrolling back.
   useEffect(() => {
     if (!isLoaded) return;
+    const container = containerRef.current;
+    if (!container) return;
 
-    const dpr = window.devicePixelRatio || 1;
-    const containerW = containerRef.current?.clientWidth || 600;
-    const maxPixelSize = (containerW < 640 ? 24 : 32) * dpr;
-    const targetPixelSize = isHovered ? maxPixelSize : 1;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setIsPixelated(false);
+      return;
+    }
 
-    setIsAnimating(true);
+    // Scroll events already fire about once per frame; redraws only happen when the pixel step changes
+    const update = () => {
+      const rect = container.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const dpr = window.devicePixelRatio || 1;
+      const maxPixelSize = (container.clientWidth < 640 ? 24 : 32) * dpr;
 
-    const startTime = performance.now();
-    const startPixelSize = currentPixelSizeRef.current;
-    const duration = 240;
+      // 0 = top edge just entering at the bottom of the screen, 1 = top edge 55% of the way up
+      const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.55)));
+      const eased = 1 - Math.pow(1 - progress, 2);
+      // Whole-pixel steps keep the redraws cheap and the blocks crisp
+      const pixelSize = Math.max(1, Math.round(1 + (maxPixelSize - 1) * (1 - eased)));
 
-    const animate = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(1, elapsed / duration);
-      const ease = progress * (2 - progress);
+      if (pixelSize === lastPixelSizeRef.current) return;
+      lastPixelSizeRef.current = pixelSize;
 
-      const current = startPixelSize + (targetPixelSize - startPixelSize) * ease;
-      currentPixelSizeRef.current = current;
-
-      renderFrame(current);
-
-      if (progress < 1) {
-        rAFRef.current = requestAnimationFrame(animate);
+      if (pixelSize <= 1) {
+        setIsPixelated(false);
       } else {
-        if (!isHovered) {
-          setIsAnimating(false);
-        }
+        setIsPixelated(true);
+        renderFrame(pixelSize);
       }
     };
 
-    if (rAFRef.current) cancelAnimationFrame(rAFRef.current);
-    rAFRef.current = requestAnimationFrame(animate);
-
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
     return () => {
-      if (rAFRef.current) cancelAnimationFrame(rAFRef.current);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
     };
-  }, [isHovered, isLoaded]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLoaded]);
 
   return (
-    <div
-      ref={containerRef}
-      className={`${styles.container} ${className}`}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onPointerEnter={() => setIsHovered(true)}
-      onPointerLeave={() => setIsHovered(false)}
-    >
+    <div ref={containerRef} className={`${styles.container} ${className}`}>
       {/* High-fidelity native image rendered at crystal-clear resolution */}
       <img
         ref={(el) => {
@@ -295,10 +291,10 @@ export default function PixelatedThumbnail({
         loading={priority ? 'eager' : 'lazy'}
       />
 
-      {/* Interactive pixelation canvas overlay on hover */}
+      {/* Pixelated overlay, shown until the cover has scrolled far enough into view */}
       <canvas
         ref={canvasRef}
-        className={`${styles.canvas} ${(isHovered || isAnimating) ? styles.canvasActive : ''}`}
+        className={`${styles.canvas} ${isPixelated ? styles.canvasActive : ''}`}
       />
     </div>
   );
