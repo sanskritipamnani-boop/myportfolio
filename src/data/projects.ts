@@ -58,7 +58,7 @@ export const projects: Project[] = [
     slug: 'planefold',
     number: '01',
     title: 'Planefold',
-    description: "A D2C website and design system for Planefold’s new toy line.",
+    description: "Product strategy, a D2C website and a design system for Planefold’s new toy line.",
     year: '2026',
     categories: ['Internship', 'D2C website', 'Design system'],
     thumbnail: {
@@ -85,7 +85,7 @@ export const projects: Project[] = [
       {
         type: 'embed',
         src: '/plixet-final.html',
-        title: "A D2C website and design system for Planefold’s new toy line.",
+        title: "Product strategy, a D2C website and a design system for Planefold’s new toy line.",
       },
     ],
   },
