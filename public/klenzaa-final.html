@@ -364,6 +364,13 @@
   .switch-frame { position: relative; margin: 1.25rem 0 0; background: #F3F5F4; border-radius: 24px; padding: clamp(1rem, 3vw, 2.75rem); }
   .switch-frame img, .switch-frame video { display: block; width: 100%; height: auto; border: none; border-radius: 12px; }
   .switch-frame .narrow { max-width: 760px; margin: 0 auto; }
+  /* Media capped to part of the real screen height so the tab's text fits in view without scrolling.
+     --screen-h is the browser window height (set by the script; vh inside this auto-height iframe would be the whole page). */
+  .switch-frame .fit-screen img,
+  .switcher-compact .switch-frame img,
+  .switcher-compact .switch-frame video { width: auto; max-width: 100%; max-height: calc(var(--screen-h, 800px) * 0.42); margin: 0 auto; }
+  .switcher-compact .switch-frame { padding: clamp(0.75rem, 2vw, 1.5rem); }
+  .switch-frame .fit-screen { max-width: none; }
   .switch-play { position: absolute; right: 18px; bottom: 18px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #FFFFFF; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); z-index: 2; }
   .switch-play:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
   .switch-play svg { width: 18px; height: 18px; }
@@ -382,6 +389,7 @@
     .seg-tab { flex: 1 1 auto; }
     .switcher-lg .seg-tab { font-size: 13.5px; padding: 9px 7px; }
     .needs-figure { width: 100% !important; }
+    .storyboard-figure { width: 100% !important; }
     .switch-frame { border-radius: 18px; }
     .switch-play { width: 42px; height: 42px; right: 12px; bottom: 12px; }
   }
@@ -398,7 +406,7 @@
     <div style="margin-top: 1.5rem;">
       <h3 style="font-size: 18px; font-weight: 600; color: var(--teal-deep); margin-bottom: 0.5rem;">Problem it solves</h3>
       <p class="body">Managing cleaning schedules and payments for vacation rentals across multiple booking platforms is inefficient and time-consuming for hosts. Coordinating with cleaners, tracking availability, and processing payments manually leads to errors, delays, and increased administrative overhead.</p>
-      <figure style="margin-top:1.25rem;">
+      <figure class="storyboard-figure" style="margin: 1.25rem auto 0; width: 65%;">
         <img src="/images/storyboard.png" alt="Storyboard: guest checks out at 11:00, the host at work texts the cleaner with no reply, the next guest arrives at 16:00 not knowing if it's clean" style="width: 100%; height: auto; display: block; border-radius: 12px; border: none;">
       </figure>
     </div>
@@ -431,7 +439,7 @@
 
       <div class="switch-panel" role="tabpanel" id="res-panel-3" aria-labelledby="res-tab-3" hidden>
         <div class="switch-frame">
-          <div class="narrow">
+          <div class="narrow fit-screen">
             <img src="/images/competitor-teardown.png" alt="UX teardown comparing Turno, Breezeway, TIDY, Properly and others">
           </div>
         </div>
@@ -446,7 +454,7 @@
 
   <section id="pain-points">
     <span class="kicker">Pain Points</span>
-    <figure class="needs-figure" style="margin: 1.25rem auto 0; width: 62%; max-width: 760px;">
+    <figure class="needs-figure" style="margin: 1.25rem auto 0; width: 100%;">
       <img src="/images/threeproblems.png" alt="3 user needs: can't see what's happening, setup is spread out, every home is different" style="width: 100%; height: auto; display: block; border-radius: 12px; border: none;">
     </figure>
   </section>
@@ -508,7 +516,7 @@
     <span class="kicker">Let's start with how the dashboard came to be...</span>
     <h2>Three versions, each one built to fix a specific problem in the version before it.</h2>
 
-    <div class="switcher" data-switcher>
+    <div class="switcher switcher-compact" data-switcher>
       <div class="seg" role="tablist" aria-label="Dashboard versions">
         <span class="seg-thumb" aria-hidden="true"></span>
         <button type="button" class="seg-tab" role="tab" id="dash-tab-1" aria-controls="dash-panel-1" aria-selected="true">V1</button>
@@ -678,6 +686,14 @@
 <script>
 /* Pill-tab switchers: sliding white pill, keyboard arrows, per-tab video play/pause */
 (function () {
+  // Real screen height (the iframe itself is as tall as the whole page, so 100vh would be useless here)
+  function setScreenH() {
+    var h = window.innerHeight;
+    try { if (window.parent && window.parent !== window) h = window.parent.innerHeight; } catch (e) {}
+    document.documentElement.style.setProperty('--screen-h', h + 'px');
+  }
+  setScreenH();
+  try { window.parent.addEventListener('resize', setScreenH); } catch (e) { window.addEventListener('resize', setScreenH); }
   function videoIn(panel) { return panel ? panel.querySelector('video') : null; }
   document.querySelectorAll('[data-switcher]').forEach(function (root) {
     var seg = root.querySelector('.seg');
