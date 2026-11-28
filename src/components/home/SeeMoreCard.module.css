@@ -19,15 +19,14 @@
   outline-offset: 4px;
 }
 
-/* Bubble, beaver and arrow kept together as one group */
+/* Bubble and beaver kept together as one group */
 .scene {
-  margin-bottom: -2.5rem; /* sits lower, past the bottom of the cell */
+  margin-bottom: -2.5rem; /* beaver lands just above the More Projects divider */
   display: grid;
   grid-template-columns: auto auto;
   grid-template-areas:
     'bubble .'
-    'bubble beaver'
-    '.      arrow';
+    'bubble beaver';
   align-items: end;
   column-gap: 4px;
 }
@@ -87,18 +86,3 @@
   filter: brightness(0.75) saturate(0.85);
 }
 
-/* Grey arrow under the beaver, pointing to the section below */
-.arrow {
-  grid-area: arrow;
-  justify-self: center;
-  width: clamp(36px, 3vw, 46px);
-  margin-top: 0.5rem;
-  color: var(--color-text-tertiary);
-  pointer-events: none;
-}
-
-.arrow svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}

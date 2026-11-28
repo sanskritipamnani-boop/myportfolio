@@ -58,13 +58,6 @@ export default function SeeMoreCard() {
         transition={{ duration: 0.9, times: [0, 0.45, 0.8, 1], ease: 'easeOut' }}
       />
 
-      {/* Static grey arrow from the beaver down to the More Projects section */}
-      <span className={styles.arrow} aria-hidden="true">
-        <svg viewBox="0 0 60 120" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M40 4 C 10 30, 52 60, 26 108" />
-          <path d="M12 94 L 26 110 L 38 92" />
-        </svg>
-      </span>
       </span>
     </a>
   );
