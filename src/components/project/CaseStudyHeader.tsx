@@ -12,22 +12,13 @@ type CaseStudyHeaderProps = {
 export default function CaseStudyHeader({
   project,
   totalProjects,
-  onClose,
 }: CaseStudyHeaderProps) {
   const categoryYearLabel = project.categories.join(' • ').toUpperCase();
 
   return (
     <header className={styles.header}>
-      {/* Top Utility Row */}
+      {/* Top Utility Row (back navigation is the floating arrow on the page) */}
       <div className={styles.topRow}>
-        <button
-          className={styles.backButton}
-          onClick={onClose}
-          aria-label="Back to portfolio"
-        >
-          <span className={styles.backArrow} aria-hidden="true">←</span>
-          <span className={styles.backLabel}>BACK</span>
-        </button>
 
         <span className={styles.counter} aria-label={`Project ${project.number} of ${totalProjects}`}>
           {project.number} / {String(totalProjects).padStart(2, '0')}

@@ -26,6 +26,14 @@ export default function ProjectPageContent({ project, totalProjects }: ProjectPa
 
   return (
     <div className={styles.page}>
+      <button
+        type="button"
+        className={styles.backFab}
+        onClick={handleClose}
+        aria-label="Back to portfolio"
+      >
+        <span aria-hidden="true">←</span>
+      </button>
       <div className={styles.wrapper}>
         <ProjectCaseStudy
           project={project}

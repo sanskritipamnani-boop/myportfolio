@@ -45,7 +45,7 @@
 
 .sidebar {
   position: sticky;
-  top: 1.5rem;
+  top: 5rem; /* clears the floating back arrow */
   align-self: start;
   z-index: 10;
 }
