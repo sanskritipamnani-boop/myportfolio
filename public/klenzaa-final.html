@@ -347,6 +347,45 @@
       font-size: 14px;
     }
   }
+
+  /* ===== Pill-tab switcher (dashboard versions, research) ===== */
+  .switcher { margin-top: 2rem; }
+  .seg { position: relative; display: inline-flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; background: #EFF2F0; border-radius: 999px; padding: 6px; }
+  .seg::-webkit-scrollbar { display: none; }
+  .seg-thumb { position: absolute; top: 6px; left: 0; height: calc(100% - 12px); width: 0; background: #FFFFFF; border-radius: 999px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); transition: transform 300ms ease, width 300ms ease; z-index: 0; }
+  .seg-tab { position: relative; z-index: 1; flex: 0 0 auto; border: 0; background: none; margin: 0; cursor: pointer; white-space: nowrap; border-radius: 999px; font-family: 'Inter', sans-serif; font-size: 19px; font-weight: 500; line-height: 1.2; color: #8A9692; padding: 10px 22px; transition: color 300ms ease; }
+  .seg-tab:hover { color: var(--ink-soft); }
+  .seg-tab[aria-selected="true"] { color: var(--ink); }
+  .seg-tab:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .switcher-lg .seg { padding: 7px; }
+  .switcher-lg .seg-thumb { top: 7px; height: calc(100% - 14px); }
+  .switcher-lg .seg-tab { font-size: 20px; padding: 13px 28px; }
+  .switch-panel[hidden] { display: none; }
+  .switch-frame { position: relative; margin: 1.25rem 0 0; background: #F3F5F4; border-radius: 24px; padding: clamp(1rem, 3vw, 2.75rem); }
+  .switch-frame img, .switch-frame video { display: block; width: 100%; height: auto; border: none; border-radius: 12px; }
+  .switch-frame .narrow { max-width: 760px; margin: 0 auto; }
+  .switch-play { position: absolute; right: 18px; bottom: 18px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #FFFFFF; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); z-index: 2; }
+  .switch-play:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .switch-play svg { width: 18px; height: 18px; }
+  .switch-play .icon-play { display: none; }
+  .switch-play.is-paused .icon-play { display: block; }
+  .switch-play.is-paused .icon-pause { display: none; }
+  .switch-caption { max-width: 760px; margin: 1rem auto 0; text-align: center; font-style: italic; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+  .switch-text { margin-top: 1.75rem; }
+  .switch-text h3 { font-size: 20px; font-weight: 600; color: var(--ink); margin: 0 0 0.6rem; line-height: 1.4; }
+  .switch-text p { margin: 0 0 0.85rem; }
+  .switch-extra { margin: 1.75rem 0 0; }
+  .switch-extra img { border: none; }
+  @media (max-width: 640px) {
+    .seg-tab { font-size: 16px; padding: 9px 16px; }
+    .seg { display: flex; }
+    .seg-tab { flex: 1 1 auto; }
+    .switcher-lg .seg-tab { font-size: 13.5px; padding: 9px 7px; }
+    .needs-figure { width: 100% !important; }
+    .switch-frame { border-radius: 18px; }
+    .switch-play { width: 42px; height: 42px; right: 12px; bottom: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .seg-thumb { transition: none; } }
 </style>
 </head>
 <body>
@@ -368,29 +407,46 @@
   <section id="who-is-it-for">
     <span class="kicker">Who is it for?</span>
     <p class="body">Klenzaa aims to cover STR hosts, urban homeowners and small businesses, like restaurants or offices. Which means it has to be intuitive for every user, not only people familiar with managing properties or professionals.</p>
-    <figure style="margin-top:1.25rem;">
-      <img src="/images/personaklenzaaa.png" alt="Proto-persona and empathy map for Sarah, an STR host: goals, pain points and user story" style="width: 100%; height: auto; display: block; border-radius: 12px; border: none;">
-    </figure>
-    <figure style="margin-top:1.5rem;">
-      <img src="/images/walkthrough.png" alt="Research 2 of 3: user reviews from Reddit, Capterra and others, and task walkthroughs of a new host using Turno" style="width: 100%; height: auto; display: block; border-radius: 12px; border: none;">
-    </figure>
-  </section>
-
-  <section id="competitive-research">
-    <span class="kicker">Competitive Research</span>
-    <h2>The client's research told us who Klenzaa was competing with. It didn't tell us what we can improve on.</h2>
-    <p class="body">So I ran my own teardown, not at the business or positioning level, but at the interaction level: was the dashboard clear with minimal steps, did the tool offer real automation for checklists and scheduling, or did navigation quietly turn admin heavy. I compared Turno, Breezeway, TIDY, Properly, ResortCleaning, Cleanster, and HostHive against those three questions.</p>
-    <figure style="margin-top:1.25rem;">
-      <div style="width: 50%; margin: 0 auto;">
-        <img src="/images/competitor-teardown.png" alt="UX teardown comparing Turno, Breezeway, TIDY, Properly and others">
+    <div class="switcher switcher-lg" data-switcher>
+      <div class="seg" role="tablist" aria-label="Research">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button type="button" class="seg-tab" role="tab" id="res-tab-1" aria-controls="res-panel-1" aria-selected="true">Persona</button>
+        <button type="button" class="seg-tab" role="tab" id="res-tab-2" aria-controls="res-panel-2" aria-selected="false" tabindex="-1">User study</button>
+        <button type="button" class="seg-tab" role="tab" id="res-tab-3" aria-controls="res-panel-3" aria-selected="false" tabindex="-1">Competitive research</button>
       </div>
-      <figcaption style="text-align: center;">My own pattern level teardown of seven competitor tools</figcaption>
-    </figure>
+
+      <div class="switch-panel" role="tabpanel" id="res-panel-1" aria-labelledby="res-tab-1">
+        <div class="switch-frame">
+          <img src="/images/personaklenzaaa.png" alt="Proto-persona and empathy map for Sarah, an STR host: goals, pain points and user story">
+        </div>
+        <p class="switch-caption">Proto-persona and empathy map: agree on who we're designing for, before any screens.</p>
+      </div>
+
+      <div class="switch-panel" role="tabpanel" id="res-panel-2" aria-labelledby="res-tab-2" hidden>
+        <div class="switch-frame">
+          <img src="/images/walkthrough.png" alt="Research 2 of 3: user reviews from Reddit, Capterra and others, and task walkthroughs of a new host using Turno">
+        </div>
+        <p class="switch-caption">User reviews and task walkthroughs: hear what hosts say, watch what they actually do.</p>
+      </div>
+
+      <div class="switch-panel" role="tabpanel" id="res-panel-3" aria-labelledby="res-tab-3" hidden>
+        <div class="switch-frame">
+          <div class="narrow">
+            <img src="/images/competitor-teardown.png" alt="UX teardown comparing Turno, Breezeway, TIDY, Properly and others">
+          </div>
+        </div>
+        <p class="switch-caption">My own pattern level teardown of seven competitor tools.</p>
+        <div class="switch-text">
+          <h3>The client's research told us who Klenzaa was competing with. It didn't tell us what we can improve on.</h3>
+          <p class="body">So I ran my own teardown, not at the business or positioning level, but at the interaction level: was the dashboard clear with minimal steps, did the tool offer real automation for checklists and scheduling, or did navigation quietly turn admin heavy. I compared Turno, Breezeway, TIDY, Properly, ResortCleaning, Cleanster, and HostHive against those three questions.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="pain-points">
     <span class="kicker">Pain Points</span>
-    <figure style="margin-top:1.25rem;">
+    <figure class="needs-figure" style="margin: 1.25rem auto 0; width: 62%; max-width: 760px;">
       <img src="/images/threeproblems.png" alt="3 user needs: can't see what's happening, setup is spread out, every home is different" style="width: 100%; height: auto; display: block; border-radius: 12px; border: none;">
     </figure>
   </section>
@@ -452,53 +508,61 @@
     <span class="kicker">Let's start with how the dashboard came to be...</span>
     <h2>Three versions, each one built to fix a specific problem in the version before it.</h2>
 
-    <div class="version-row-wrap">
-    <div class="version-row">
-      <div class="version-block">
-        <span class="v-label">Version 1</span>
-        <h3>A calendar grid, color coded by property</h3>
-        <p>Each property got its own color, plotted across a shared calendar view. It looked complete and communicated everything at a glance, in theory.</p>
-        <p style="margin-top:0.85rem; margin-bottom:1.25rem;"><span class="broke">What broke:</span> past a handful of properties, hosts couldn't remember which color belonged to which property.</p>
-        <figure style="width: 80%; margin: 1rem auto 0;">
+    <div class="switcher" data-switcher>
+      <div class="seg" role="tablist" aria-label="Dashboard versions">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button type="button" class="seg-tab" role="tab" id="dash-tab-1" aria-controls="dash-panel-1" aria-selected="true">V1</button>
+        <button type="button" class="seg-tab" role="tab" id="dash-tab-2" aria-controls="dash-panel-2" aria-selected="false" tabindex="-1">V2</button>
+        <button type="button" class="seg-tab" role="tab" id="dash-tab-3" aria-controls="dash-panel-3" aria-selected="false" tabindex="-1">V3 · Final</button>
+      </div>
+
+      <div class="switch-panel" role="tabpanel" id="dash-panel-1" aria-labelledby="dash-tab-1">
+        <div class="switch-frame">
           <img src="/images/dashboard-v1-color-coded_new.png" alt="Version 1 calendar grid color coded by property">
-        </figure>
+        </div>
+        <p class="switch-caption">Past a handful of properties, hosts couldn't remember which color belonged to which property.</p>
+        <div class="switch-text">
+          <h3>A calendar grid, color coded by property</h3>
+          <p>Each property got its own color, plotted across a shared calendar view. It looked complete and communicated everything at a glance, in theory.</p>
+          <p><span class="broke">What broke:</span> past a handful of properties, hosts couldn't remember which color belonged to which property.</p>
+        </div>
       </div>
 
-      <div class="version-block">
-        <span class="v-label">Version 2</span>
-        <h3>Each property becomes its own row</h3>
-        <p>Every property got a row, with its schedule laid out across the timeline. Reading the dashboard stopped requiring memorization.</p>
-        <p style="margin-top:0.85rem; margin-bottom:1.25rem;"><span class="broke">What was still unresolved:</span> Color for task type too? What about same day conflicts? How can I help users see updates and proof directly from the dashboard and not wander around?</p>
-        <figure style="width: 80%; margin: 1rem auto 0;">
+      <div class="switch-panel" role="tabpanel" id="dash-panel-2" aria-labelledby="dash-tab-2" hidden>
+        <div class="switch-frame">
           <img src="/images/dashboard_version2_self _crtique.png" alt="Version 2 of the dashboard, annotated with open questions">
-        </figure>
+        </div>
+        <p class="switch-caption">Reading the dashboard stopped requiring memorization, but task types, same-day conflicts and live proof were still open.</p>
+        <div class="switch-text">
+          <h3>Each property becomes its own row</h3>
+          <p>Every property got a row, with its schedule laid out across the timeline. Reading the dashboard stopped requiring memorization.</p>
+          <p><span class="broke">What was still unresolved:</span> Color for task type too? What about same day conflicts? How can I help users see updates and proof directly from the dashboard and not wander around?</p>
+        </div>
       </div>
 
-      <div class="version-block">
-        <span class="v-label">Version 3</span>
-        <h3>How the final version was improvised answering all design decisions</h3>
-
-        <ul class="v3-bullet-list">
+      <div class="switch-panel" role="tabpanel" id="dash-panel-3" aria-labelledby="dash-tab-3" hidden>
+        <div class="switch-frame">
+          <video loop muted playsinline preload="metadata">
+            <source src="/images/dashboard-final-walkthrough.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="switch-play" aria-label="Pause video">
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+          </button>
+        </div>
+        <p class="switch-caption">The final dashboard: task-type colors, overlap handled in the layout, and live progress with image proof.</p>
+        <div class="switch-text">
+          <h3>How the final version was improvised answering all design decisions</h3>
+          <ul class="v3-bullet-list">
           <li><strong>Color for task type too?</strong> Yes. Properties are unbounded, which is why their colors failed. Task types are a small, fixed set, so a fixed palette keeps working.</li>
           <li><strong>Same day conflicts?</strong> Not a layout problem. The product simply doesn't allow two tasks on one property at the same time, so the conflict is prevented at the data level. Even if there is a time overlap, I have designed an overlap pattern directly into the calendar layout.</li>
           <li><strong>Live progress tracking:</strong> Designed the dashboard directly so hosts can view ongoing cleaning work in real time and verify image proof, solving the challenge of live progress tracking.</li>
         </ul>
-
-        <figure style="margin-top:1.25rem; width: 64%; margin: 1.25rem auto 0;">
-          <div class="video-frame">
-            <video autoplay loop muted playsinline preload="auto">
-              <source src="/images/dashboard-final-walkthrough.mp4" type="video/mp4">
-            </video>
-          </div>
-        </figure>
-
-        <figure style="margin-top:1.25rem;">
-          <div style="width: 65%; margin: 0 auto; overflow: hidden; border-radius: 12px;">
-            <img src="/images/product-card.png" alt="Klenzaa product card design">
-          </div>
+        </div>
+        <figure class="switch-extra">
+          <img src="/images/product-card.png" alt="Klenzaa product card design" style="border-radius: 12px;">
         </figure>
       </div>
-    </div>
     </div>
   </section>
 
@@ -610,5 +674,74 @@
   </section>
 
 </div>
+
+<script>
+/* Pill-tab switchers: sliding white pill, keyboard arrows, per-tab video play/pause */
+(function () {
+  function videoIn(panel) { return panel ? panel.querySelector('video') : null; }
+  document.querySelectorAll('[data-switcher]').forEach(function (root) {
+    var seg = root.querySelector('.seg');
+    var thumb = root.querySelector('.seg-thumb');
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('.seg-tab'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+
+    function moveThumb(tab) {
+      thumb.style.width = tab.offsetWidth + 'px';
+      thumb.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+    }
+    function select(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+        var v = videoIn(panels[j]);
+        if (v) {
+          if (on) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else v.pause();
+        }
+      });
+      moveThumb(tabs[i]);
+      if (focus) tabs[i].focus();
+      if (seg.scrollWidth > seg.clientWidth) tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = tabs.length, k = -1;
+        if (e.key === 'ArrowRight') k = (i + 1) % n;
+        else if (e.key === 'ArrowLeft') k = (i - 1 + n) % n;
+        else if (e.key === 'Home') k = 0;
+        else if (e.key === 'End') k = n - 1;
+        if (k >= 0) { e.preventDefault(); select(k, true); }
+      });
+    });
+    panels.forEach(function (panel) {
+      var v = videoIn(panel), btn = panel.querySelector('.switch-play');
+      if (!v || !btn) return;
+      function sync() {
+        btn.classList.toggle('is-paused', v.paused);
+        btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');
+      }
+      btn.addEventListener('click', function () {
+        if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      });
+      v.addEventListener('play', sync);
+      v.addEventListener('pause', sync);
+      sync();
+    });
+    var start = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+    select(start < 0 ? 0 : start, false);
+    window.addEventListener('resize', function () {
+      var cur = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+      moveThumb(tabs[cur]);
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      var cur = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+      moveThumb(tabs[cur]);
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -25,7 +25,7 @@ export default function LayoutWrapper({ children }: LayoutWrapperProps) {
           <main id="main-content">
             {children}
           </main>
-          {!isAboutPage && <Footer />}
+          {!isAboutPage && !isProjectPage && <Footer />}
         </div>
       </div>
     </ThemeProvider>
