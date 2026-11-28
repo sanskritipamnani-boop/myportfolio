@@ -36,7 +36,7 @@ export default function SeeMoreCard() {
       </motion.span>
 
       <motion.img
-        src="/BEAVER.png"
+        src="/images/beaversit.png"
         alt=""
         aria-hidden="true"
         className={styles.beaver}

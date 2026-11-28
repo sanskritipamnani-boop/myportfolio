@@ -75,7 +75,7 @@
 .beaver {
   grid-area: beaver;
   display: block;
-  width: clamp(110px, 11vw, 160px);
+  width: clamp(150px, 15vw, 220px); /* sitting beaver with laptop is wider than it is tall */
   height: auto;
   pointer-events: none;
   transform-origin: 50% 100%;
