@@ -42,6 +42,7 @@ function formatNavLabel(rawText: string): string {
   ) {
     return 'Design Decisions';
   }
+  if (lower.includes('who is it for')) return 'Who is it for?';
   if (lower.includes('competitor analysis') || lower.includes('competitive analysis') || lower.includes('competitive research') || lower.includes('teardown')) return 'Competitor Analysis';
   if (lower.includes('problem statement')) return 'Problem Statement';
   if (lower.includes('hmw') || lower.includes('ideation')) return "HMW's & Ideation";
