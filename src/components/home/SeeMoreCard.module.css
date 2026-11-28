@@ -9,18 +9,20 @@
   min-height: 320px;
   padding: clamp(1.5rem, 3vw, 2.5rem);
   border-radius: 16px;
-  border: 1.5px dashed var(--color-border);
+  border: none;
   background-color: transparent;
   color: var(--color-text-primary);
   text-decoration: none;
   overflow: visible;
   box-sizing: border-box;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.card:hover {
-  background-color: var(--color-hover-bg);
-  border-color: var(--color-text-tertiary);
+.card:hover .bubble {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.09);
+}
+
+.bubble {
+  transition: box-shadow 0.3s ease;
 }
 
 .card:focus-visible {
@@ -78,8 +80,8 @@
 .beaver {
   position: absolute;
   right: clamp(1rem, 3vw, 2.5rem);
-  bottom: clamp(1rem, 2vw, 1.75rem);
-  width: clamp(120px, 14vw, 190px);
+  bottom: clamp(4.5rem, 8vw, 6.5rem); /* leaves room for the arrow below */
+  width: clamp(120px, 13vw, 180px);
   height: auto;
   pointer-events: none;
   transform-origin: 50% 100%;
@@ -90,12 +92,48 @@
   filter: brightness(0.75) saturate(0.85);
 }
 
+/* Arrow under the beaver, gently bobbing toward the section below */
+.arrow {
+  position: absolute;
+  right: calc(clamp(1rem, 3vw, 2.5rem) + clamp(120px, 13vw, 180px) * 0.55);
+  bottom: 0.25rem;
+  width: clamp(38px, 3.5vw, 52px);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.arrow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: arrowBob 1.6s ease-in-out infinite;
+}
+
+.card:hover .arrow {
+  color: var(--color-text-primary);
+}
+
+@keyframes arrowBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow svg { animation: none; }
+}
+
 @media (max-width: 768px) {
   .card {
-    min-height: 300px;
+    min-height: 340px;
   }
 
   .beaver {
     width: 120px;
+    bottom: 4.5rem;
+  }
+
+  .arrow {
+    right: calc(clamp(1rem, 3vw, 2.5rem) + 66px);
+    width: 38px;
   }
 }

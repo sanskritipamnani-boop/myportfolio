@@ -73,8 +73,11 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2.5rem, 4vw, 4rem) clamp(1.5rem, 3vw, 3rem);
+  gap: clamp(2.5rem, 4vw, 4rem) clamp(1.25rem, 2vw, 2rem);
   align-items: stretch;
+  /* Wider than the old single-column list so the cover images can grow */
+  max-width: 1800px;
+  padding-inline: clamp(1rem, 2.5vw, 2.5rem);
 }
 
 @media (max-width: 768px) {
