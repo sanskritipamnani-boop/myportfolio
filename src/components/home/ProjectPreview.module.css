@@ -291,3 +291,48 @@
     margin-bottom: 0;
   }
 }
+
+/* Keyword highlights in the hook title (same look as the About page) */
+.highlight {
+  color: inherit;
+  background-color: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0.08em 0.3em;
+  margin: 0 -0.05em;
+  border-radius: 4px;
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: right center; /* wipes from right to left */
+}
+
+.inView .highlight {
+  animation: highlightWipe 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Night mode: dark text only once the light highlight has wiped in */
+:global([data-theme='dark']) .inView .highlight {
+  color: #000000;
+}
+
+.highlightGreen {
+  background-image: linear-gradient(to left, #E8F5D8, #E8F5D8);
+}
+
+.highlightPeach {
+  background-image: linear-gradient(to left, #FAEEDA, #FAEEDA);
+}
+
+.highlightPink {
+  background-image: linear-gradient(to left, #F4D5D5, #F4D5D5);
+}
+
+@keyframes highlightWipe {
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight { background-size: 100% 100%; }
+  .inView .highlight { animation: none; }
+}
