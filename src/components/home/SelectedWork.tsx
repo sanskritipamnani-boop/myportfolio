@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Container from '@/components/layout/Container';
 import ProjectPreview from './ProjectPreview';
 import MoreProjects from './MoreProjects';
 import SeeMoreCard from './SeeMoreCard';
@@ -18,7 +17,7 @@ export default function SelectedWork() {
   return (
     <section className={styles.section} id="work" aria-labelledby="work-heading">
       {/* Container header for single line label and caption, with the grid/list switch on the right */}
-      <Container>
+      <div className={styles.headerWrap}>
         <header className={styles.header}>
           <h2 id="work-heading" className={styles.sectionHeading}>
             <span className={`label ${styles.sectionLabel}`}>Selected Work</span>
@@ -57,7 +56,7 @@ export default function SelectedWork() {
             </button>
           </div>
         </header>
-      </Container>
+      </div>
 
       {/* Grid: three projects + the beaver "see more" card. List: the original vertical stack */}
       <div className={`${styles.list} ${isGrid ? styles.grid : ''}`} role="list">

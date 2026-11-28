@@ -152,3 +152,12 @@
     display: none;
   }
 }
+
+/* Header uses the same width and side padding as the grid, so the switch sits in the grid's right corner */
+.headerWrap {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+  box-sizing: border-box;
+}
