@@ -1,6 +1,7 @@
 import Container from '@/components/layout/Container';
 import ProjectPreview from './ProjectPreview';
 import MoreProjects from './MoreProjects';
+import SeeMoreCard from './SeeMoreCard';
 import { projects } from '@/data/projects';
 import styles from './SelectedWork.module.css';
 
@@ -17,15 +18,18 @@ export default function SelectedWork() {
         </header>
       </Container>
 
-      {/* Full screen project list without padding bounds */}
-      <div className={styles.list} role="list">
+      {/* 2×2 project grid: three projects + the beaver "see more" card */}
+      <div className={`${styles.list} ${styles.grid}`} role="list">
         {projects
           .filter((p) => p.id !== 'whatsapp')
           .map((project, i) => (
             <div key={project.id} role="listitem" className={styles.listItem}>
-              <ProjectPreview project={project} index={i} />
+              <ProjectPreview project={project} index={i} variant="grid" />
             </div>
           ))}
+        <div role="listitem" className={styles.listItem}>
+          <SeeMoreCard />
+        </div>
       </div>
 
       {/* More projects, ideas and solutions horizontal scroll section */}

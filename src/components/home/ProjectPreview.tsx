@@ -10,9 +10,11 @@ import styles from './ProjectPreview.module.css';
 type ProjectPreviewProps = {
   project: Project;
   index: number;
+  /** 'grid' stacks image above text for the 2×2 Selected Work grid */
+  variant?: 'row' | 'grid';
 };
 
-export default function ProjectPreview({ project, index }: ProjectPreviewProps) {
+export default function ProjectPreview({ project, index, variant = 'row' }: ProjectPreviewProps) {
   const isProject01 = index === 0 || project.id === 'project-01' || project.slug.includes('planefold');
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [showCursorTip, setShowCursorTip] = useState(false);
@@ -27,7 +29,7 @@ export default function ProjectPreview({ project, index }: ProjectPreviewProps) 
 
   return (
     <article 
-      className={styles.project} 
+      className={`${styles.project} ${variant === 'grid' ? styles.projectGrid : ''}`}
       id={`project-preview-${project.slug}`}
     >
       {/* 1. Image Visual Column Wrapper (Left) */}

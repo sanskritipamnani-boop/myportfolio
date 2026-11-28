@@ -248,3 +248,30 @@
     display: none; /* Hide on mobile devices */
   }
 }
+
+/* Grid variant: image on top, text below (Selected Work 2×2 grid) */
+.projectGrid {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 22px;
+  max-width: none;
+  height: 100%;
+}
+
+.projectGrid .mediaColumnWrapper {
+  flex: none;
+  max-width: none;
+  min-width: 0;
+}
+
+.projectGrid .content {
+  flex: none;
+  max-width: none;
+  gap: 14px;
+  padding-inline: 0;
+}
+
+.projectGrid .statement {
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+}
