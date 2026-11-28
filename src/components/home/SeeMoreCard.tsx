@@ -23,14 +23,17 @@ export default function SeeMoreCard() {
   return (
     <a ref={cardRef} href="#more-projects" className={styles.card} onClick={handleClick}>
       <span className={styles.scene}>
-      <span className={styles.bubble}>
+      {/* Bubble fades in only after the beaver has landed (no movement) */}
+      <motion.span
+        className={styles.bubble}
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={inView || reduceMotion ? { opacity: 1 } : undefined}
+        transition={{ duration: 0.35, delay: reduceMotion ? 0 : 0.95 }}
+      >
         <span className={styles.bubbleText}>
           See other projects and things I&apos;ve been up to
         </span>
-        <span className={styles.bubbleCta}>
-          Take a look <span aria-hidden="true">→</span>
-        </span>
-      </span>
+      </motion.span>
 
       <motion.img
         src="/BEAVER.png"

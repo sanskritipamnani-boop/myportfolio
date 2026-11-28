@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import PixelatedThumbnail from '@/components/shared/PixelatedThumbnail';
 import type { Project } from '@/data/projects';
 import styles from './ProjectPreview.module.css';
@@ -15,7 +14,6 @@ type ProjectPreviewProps = {
 };
 
 export default function ProjectPreview({ project, index, variant = 'row' }: ProjectPreviewProps) {
-  const isProject01 = index === 0 || project.id === 'project-01' || project.slug.includes('planefold');
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [showCursorTip, setShowCursorTip] = useState(false);
 
@@ -34,26 +32,6 @@ export default function ProjectPreview({ project, index, variant = 'row' }: Proj
     >
       {/* 1. Image Visual Column Wrapper (Left) */}
       <div className={styles.mediaColumnWrapper}>
-        {isProject01 && (
-          <motion.div
-            className={styles.peekingBeaverWrapper}
-            initial={{ x: -35, opacity: 0, scale: 0.85, rotate: 10 }}
-            whileInView={{ x: 26, opacity: 1, scale: 1, rotate: 0 }}
-            viewport={{ once: false, margin: '-40px' }}
-            transition={{
-              type: 'spring',
-              stiffness: 180,
-              damping: 17,
-              delay: 0.15,
-            }}
-          >
-            <img
-              src="/beaver-side.svg"
-              alt="Peeking Beaver"
-              className={styles.peekingBeaverImg}
-            />
-          </motion.div>
-        )}
 
         <Link
           href={`/work/${project.slug}`}
