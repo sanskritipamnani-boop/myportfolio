@@ -1,6 +1,6 @@
 .section {
   margin-top: 16px;
-  padding: 1rem clamp(1.25rem, 4vw, 3rem) 1.25rem;
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3rem) clamp(2.5rem, 5vw, 4.5rem);
   border-top: 1px solid var(--color-border);
   background-color: transparent;
 }
@@ -16,13 +16,13 @@
 
 .card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-10);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: clamp(2rem, 5vw, 5rem);
   align-items: center;
   text-align: left;
   cursor: pointer;
-  padding: var(--space-6);
-  border-radius: 4px;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-radius: 20px;
   background-color: transparent;
   position: relative;
   transition: background-color var(--motion-standard) ease;
@@ -59,7 +59,7 @@
 
 .cardMeta {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-4);
 }
 
 .number {
@@ -67,7 +67,7 @@
 }
 
 .title {
-  font-size: var(--text-xl);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
   font-weight: 300;
   letter-spacing: var(--tracking-tight);
   color: var(--color-text-primary);
@@ -75,13 +75,13 @@
 }
 
 .categories {
-  font-size: var(--text-sm);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
   color: var(--color-text-tertiary);
 }
 
 .mediaWrapper {
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 20px;
 }
 
 .media {

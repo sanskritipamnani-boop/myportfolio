@@ -96,7 +96,7 @@ export const projects: Project[] = [
     title: 'Klenzaa',
     description: 'A 0→1 platform where rental hosts manage cleaning across their properties and book trusted cleaners.',
     year: '2025',
-    categories: ['Freelance', 'Management platform + Marketplace', '0→1'],
+    categories: ['Freelance', 'Management platform + Marketplace'],
     thumbnail: {
       type: 'image',
       src: '/images/klenzaa-thumbnail.png',
