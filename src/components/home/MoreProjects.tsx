@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import Container from '@/components/layout/Container';
 import styles from './MoreProjects.module.css';
 
@@ -50,6 +51,7 @@ interface ProjectCardProps {
 }
 
 function ProjectCard({ project, instanceKey }: ProjectCardProps) {
+  const router = useRouter();
   const [isHovered, setIsHovered] = useState(false);
   const bubbleRef = useRef<HTMLDivElement>(null);
 
@@ -73,10 +75,10 @@ function ProjectCard({ project, instanceKey }: ProjectCardProps) {
   };
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (project.isInternal && project.slug) {
+    // Internal projects: client-side navigation to the full project page
+    if (project.isInternal && project.slug && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
       e.preventDefault();
-      const event = new CustomEvent('open-project-sheet', { detail: project.slug });
-      window.dispatchEvent(event);
+      router.push(`/work/${project.slug}`);
     }
   };
 

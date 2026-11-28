@@ -124,9 +124,6 @@ export default function Navigation() {
     const toggle = document.getElementById('nav-toggle');
     if (toggle) toggle.setAttribute('aria-expanded', 'false');
 
-    // Close any open project sheet
-    window.dispatchEvent(new CustomEvent('close-project-sheet'));
-    document.body.style.overflow = '';
 
     if (id === 'contact') {
       if (pathname !== '/') {
@@ -167,11 +164,6 @@ export default function Navigation() {
     const toggle = document.getElementById('nav-toggle');
     if (toggle) toggle.setAttribute('aria-expanded', 'false');
 
-    // Dispatch custom event to close any active project sheet
-    window.dispatchEvent(new CustomEvent('close-project-sheet'));
-
-    // Reset body overflow lock
-    document.body.style.overflow = '';
 
     // If already on homepage, smooth-scroll to top and remove hash
     if (pathname === '/' || window.location.pathname === '/') {

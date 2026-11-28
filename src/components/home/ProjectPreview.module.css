@@ -105,9 +105,10 @@
   align-items: center;
   gap: 8px;
   font-size: 15px;
-  color: var(--color-text-secondary);
+  /* A step darker than secondary text (blends toward primary, so it also works in night mode) */
+  color: color-mix(in srgb, var(--color-text-secondary) 60%, var(--color-text-primary));
   font-weight: 400;
-  opacity: 0.85;
+  margin-bottom: -8px; /* Sit tags closer to the title below */
 }
 
 .year {

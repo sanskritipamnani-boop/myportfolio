@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import type { Project } from '@/data/projects';
 import ProjectCaseStudy from './ProjectCaseStudy';
+import { wasHomeVisited } from '@/lib/navHistory';
 import styles from './ProjectPageContent.module.css';
 
 type ProjectPageContentProps = {
@@ -14,8 +15,13 @@ export default function ProjectPageContent({ project, totalProjects }: ProjectPa
   const router = useRouter();
 
   const handleClose = () => {
-    // Navigate back to the homepage
-    router.push('/');
+    // Came from the homepage in this session: go back in history so the
+    // homepage restores its scroll position. Opened directly: link home.
+    if (wasHomeVisited()) {
+      router.back();
+    } else {
+      router.push('/');
+    }
   };
 
   return (

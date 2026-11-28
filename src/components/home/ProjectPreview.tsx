@@ -25,12 +25,6 @@ export default function ProjectPreview({ project, index }: ProjectPreviewProps) 
     });
   };
 
-  const handleProjectClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const event = new CustomEvent('open-project-sheet', { detail: project.slug });
-    window.dispatchEvent(event);
-  };
-
   return (
     <article 
       className={styles.project} 
@@ -61,10 +55,8 @@ export default function ProjectPreview({ project, index }: ProjectPreviewProps) 
 
         <Link
           href={`/work/${project.slug}`}
-          onClick={handleProjectClick}
           className={styles.mediaLink}
           aria-label={`Open ${project.title}`}
-          scroll={false}
           onPointerMove={handlePointerMove}
           onPointerEnter={() => setShowCursorTip(true)}
           onPointerLeave={() => setShowCursorTip(false)}
@@ -96,17 +88,19 @@ export default function ProjectPreview({ project, index }: ProjectPreviewProps) 
 
       {/* 2. Text Content Column (Right) */}
       <div className={styles.content}>
+        <div className={styles.meta}>
+          <span className={styles.categories}>
+            {project.title} / {project.categories.join(' · ')}
+          </span>
+        </div>
+
         <h3 className={styles.statement}>
-          <Link href={`/work/${project.slug}`} onClick={handleProjectClick} className={styles.statementLink}>
+          <Link href={`/work/${project.slug}`} className={styles.statementLink}>
             {project.description}
           </Link>
         </h3>
-        
-        <div className={styles.meta}>
-          <span className={styles.categories}>{project.categories.join(', ')}</span>
-        </div>
 
-        <Link href={`/work/${project.slug}`} onClick={handleProjectClick} className={styles.viewLink}>
+        <Link href={`/work/${project.slug}`} className={styles.viewLink}>
           View Case Study <span className={styles.arrow}>→</span>
         </Link>
       </div>

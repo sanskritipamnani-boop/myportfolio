@@ -7,63 +7,16 @@ import Playground from '@/components/home/Playground';
 import AboutPreview from '@/components/home/AboutPreview';
 import WorkPlayToggle from '@/components/shared/WorkPlayToggle';
 import Container from '@/components/layout/Container';
-import ProjectSheet from '@/components/project/ProjectSheet';
-import { getProjectBySlug, projects } from '@/data/projects';
+import { markHomeVisited } from '@/lib/navHistory';
 import styles from './page.module.css';
 
-type HomePageProps = {
-  initialSlug?: string;
-};
-
-export default function HomePage({ initialSlug }: HomePageProps) {
+export default function HomePage() {
   const [activeTab, setActiveTab] = useState<'work' | 'play'>('work');
   const [isToggleVisible, setIsToggleVisible] = useState(false);
-  const [activeProjectSlug, setActiveProjectSlug] = useState<string | null>(initialSlug || null);
 
-  // Listen to custom open-project-sheet events & browser popstate (back/forward navigation)
   useEffect(() => {
-    const handleOpenProject = (e: CustomEvent<string>) => {
-      const slug = e.detail;
-      setActiveProjectSlug(slug);
-      window.history.pushState({ slug }, '', `/work/${slug}`);
-    };
-
-    const handlePopState = (e: PopStateEvent) => {
-      const path = window.location.pathname;
-      if (path.startsWith('/work/')) {
-        const slug = path.replace('/work/', '');
-        setActiveProjectSlug(slug);
-      } else {
-        setActiveProjectSlug(null);
-      }
-    };
-
-    const handleCloseEvent = () => {
-      setActiveProjectSlug(null);
-      if (window.location.pathname !== '/') {
-        window.history.pushState(null, '', '/');
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    window.addEventListener('open-project-sheet' as any, handleOpenProject);
-    window.addEventListener('close-project-sheet', handleCloseEvent);
-    window.addEventListener('popstate', handlePopState);
-
-    return () => {
-      window.removeEventListener('open-project-sheet' as any, handleOpenProject);
-      window.removeEventListener('close-project-sheet', handleCloseEvent);
-      window.removeEventListener('popstate', handlePopState);
-    };
+    markHomeVisited();
   }, []);
-
-  const handleCloseProject = () => {
-    setActiveProjectSlug(null);
-    if (window.location.pathname !== '/') {
-      window.history.pushState(null, '', '/');
-    }
-  };
-
   // Listen to hash change to switch tabs automatically or scroll to contact
   useEffect(() => {
     const handleHash = () => {
@@ -106,11 +59,9 @@ export default function HomePage({ initialSlug }: HomePageProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const activeProject = activeProjectSlug ? getProjectBySlug(activeProjectSlug) || null : null;
-
   return (
     <>
-      {/* Main homepage container wrapper that receives subtle scale depth effect when sheet opens */}
+      {/* Main homepage container wrapper */}
       <div id="main-homepage-wrapper">
         <Hero />
         
@@ -138,13 +89,6 @@ export default function HomePage({ initialSlug }: HomePageProps) {
         </div>
       </div>
 
-      {/* Yambo Studio Inspired Bottom-to-Top Project Sheet Panel */}
-      <ProjectSheet
-        project={activeProject}
-        totalProjects={projects.length}
-        isOpen={Boolean(activeProjectSlug)}
-        onClose={handleCloseProject}
-      />
     </>
   );
 }

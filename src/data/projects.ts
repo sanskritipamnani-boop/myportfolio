@@ -55,12 +55,12 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'project-01',
-    slug: 'project-01',
+    slug: 'planefold',
     number: '01',
     title: 'Planefold',
     description: "Designing Product strategy, visual direction and website design for Planefold’s new product line.",
     year: '2026',
-    categories: ['Internship', 'Website Design', 'Design System'],
+    categories: ['Internship', 'D2C website', 'Design system', '2026'],
     thumbnail: {
       type: 'image',
       src: '/images/planefold-thumbnail.png',
@@ -91,12 +91,12 @@ export const projects: Project[] = [
   },
   {
     id: 'project-02',
-    slug: 'project-02',
+    slug: 'klenzaa',
     number: '02',
     title: 'Klenzaa',
-    description: 'Designed the host side MVP of Klenzaa, a marketplace to a platform that manages and connects vacation rentals with cleaners',
+    description: 'A 0→1 platform where rental hosts manage cleaning across their properties and book trusted cleaners.',
     year: '2025',
-    categories: ['Freelance', 'Dashboard', '0 to 1'],
+    categories: ['Freelance', 'Management platform + Marketplace', '0→1', '2025'],
     thumbnail: {
       type: 'image',
       src: '/images/klenzaa-thumbnail.png',
@@ -119,19 +119,19 @@ export const projects: Project[] = [
       {
         type: 'embed',
         src: '/klenzaa-final.html',
-        title: 'Designed the host side MVP of Klenzaa, a marketplace to a platform that manages and connects vacation rentals with cleaners',
+        title: 'A 0→1 platform where rental hosts manage cleaning across their properties and book trusted cleaners.',
         height: '900px',
       },
     ],
   },
   {
     id: 'project-03',
-    slug: 'project-03',
+    slug: 'saheli',
     number: '03',
     title: 'Saheli',
-    description: "Designed a gig-work app for women, where the hard part isn't finding jobs, it's deciding to start.",
+    description: 'A research-led, voice-first mobile app that lowers the barrier for women starting gig work.',
     year: '2026',
-    categories: ['Academic', 'Mobile App', 'Social Impact'],
+    categories: ['Academic', 'Mobile app', 'User research'],
     thumbnail: {
       type: 'image',
       src: '/images/saheli-thumbnail.png',
@@ -158,7 +158,7 @@ export const projects: Project[] = [
       {
         type: 'embed',
         src: '/saheli-final.html',
-        title: "Designed a gig-work app for women, where the hard part isn't finding jobs, it's deciding to start.",
+        title: 'A research-led, voice-first mobile app that lowers the barrier for women starting gig work.',
       },
     ],
   },

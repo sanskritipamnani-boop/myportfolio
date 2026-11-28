@@ -24,11 +24,7 @@ export default function NextProject({ project }: NextProjectProps) {
   };
 
   const handleClick = () => {
-    const dialogs = document.querySelectorAll('[role="dialog"], .sheet, .panel');
-    dialogs.forEach((d) => (d.scrollTop = 0));
-    window.scrollTo(0, 0);
-    const event = new CustomEvent('open-project-sheet', { detail: project.slug });
-    window.dispatchEvent(event);
+    router.push(`/work/${project.slug}`);
   };
 
   return (
