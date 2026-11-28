@@ -98,13 +98,13 @@
   filter: brightness(0.75) saturate(0.85);
 }
 
-/* Arrow under the beaver, gently bobbing toward the section below */
+/* Grey arrow under the beaver, pointing to the section below */
 .arrow {
   grid-area: arrow;
   justify-self: center;
   width: clamp(36px, 3vw, 46px);
   margin-top: 0.5rem;
-  color: var(--color-text-secondary);
+  color: var(--color-text-tertiary);
   pointer-events: none;
 }
 
@@ -112,18 +112,4 @@
   display: block;
   width: 100%;
   height: auto;
-  animation: arrowBob 1.6s ease-in-out infinite;
-}
-
-.card:hover .arrow {
-  color: var(--color-text-primary);
-}
-
-@keyframes arrowBob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .arrow svg { animation: none; }
 }

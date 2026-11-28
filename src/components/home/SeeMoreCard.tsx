@@ -55,19 +55,23 @@ export default function SeeMoreCard() {
         transition={{ duration: 0.9, times: [0, 0.45, 0.8, 1], ease: 'easeOut' }}
       />
 
-      {/* Hand-drawn arrow from the beaver down to the More Projects section */}
-      <motion.span
-        className={styles.arrow}
-        aria-hidden="true"
-        initial={reduceMotion ? false : { opacity: 0, y: -10 }}
-        animate={inView || reduceMotion ? { opacity: 1, y: 0 } : undefined}
-        transition={{ duration: 0.4, delay: reduceMotion ? 0 : 1.2 }}
-      >
+      {/* Hand-drawn arrow from the beaver down to the More Projects section: draws itself once, then stays still */}
+      <span className={styles.arrow} aria-hidden="true">
         <svg viewBox="0 0 60 120" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M40 4 C 10 30, 52 60, 26 108" />
-          <path d="M12 94 L 26 110 L 38 92" />
+          <motion.path
+            d="M40 4 C 10 30, 52 60, 26 108"
+            initial={reduceMotion ? false : { pathLength: 0 }}
+            animate={inView || reduceMotion ? { pathLength: 1 } : undefined}
+            transition={{ duration: 0.7, delay: reduceMotion ? 0 : 1.0, ease: 'easeInOut' }}
+          />
+          <motion.path
+            d="M12 94 L 26 110 L 38 92"
+            initial={reduceMotion ? false : { pathLength: 0 }}
+            animate={inView || reduceMotion ? { pathLength: 1 } : undefined}
+            transition={{ duration: 0.3, delay: reduceMotion ? 0 : 1.65, ease: 'easeOut' }}
+          />
         </svg>
-      </motion.span>
+      </span>
       </span>
     </a>
   );
