@@ -10,7 +10,8 @@
 }
 
 .sectionLabel {
-  /* inherits global .label */
+  /* inherits .label; one size for every homepage section heading */
+  font-size: var(--text-base);
 }
 
 .intro {

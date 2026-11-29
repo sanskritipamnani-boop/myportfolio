@@ -21,7 +21,6 @@ export default function SelectedWork() {
         <header className={styles.header}>
           <h2 id="work-heading" className={styles.sectionHeading}>
             <span className={`label ${styles.sectionLabel}`}>Selected Work</span>
-            <span className={styles.introInline}> — A curated selection of case studies, design systems, and digital products.</span>
           </h2>
 
           <div className={styles.viewToggle} role="group" aria-label="Project layout">

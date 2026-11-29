@@ -28,7 +28,8 @@
 }
 
 .sectionLabel {
-  /* inherits .label */
+  /* inherits .label; one size for every homepage section heading */
+  font-size: var(--text-base);
 }
 
 /* 3-Column flex track for interactive hover-expand persona effect */

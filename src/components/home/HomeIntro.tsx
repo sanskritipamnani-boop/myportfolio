@@ -26,7 +26,7 @@ export default function HomeIntro() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className={styles.lead}>
-            <mark className={hl('pink', 'd0')}>Final-year Product Design student</mark> who loves{' '}
+            I am a <mark className={hl('pink', 'd0')}>final-year Product Design student</mark> who loves{' '}
             <mark className={hl('yellow', 'd1')}>prototyping.</mark> I turn research into{' '}
             <mark className={hl('green', 'd2')}>clear flows, interfaces and design systems</mark>, and
             experiment with <mark className={hl('peach', 'd3')}>code and AI</mark> along the way.
