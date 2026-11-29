@@ -54,9 +54,44 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'project-02',
+    slug: 'klenzaa',
+    number: '01',
+    title: 'Klenzaa',
+    description: 'A 0→1 platform where rental hosts manage cleaning across their properties and book trusted cleaners.',
+    year: '2025',
+    categories: ['Freelance', 'Management platform + Marketplace'],
+    thumbnail: {
+      type: 'image',
+      src: '/images/klenzaa-thumbnail.png',
+      alt: 'Klenzaa project cover thumbnail',
+      aspectRatio: '16/9',
+    },
+    heroMedia: {
+      type: 'lottie',
+      src: '/images/klenzaaheromedia.json',
+      alt: 'Klenzaa hero animation',
+      aspectRatio: '16/9',
+    },
+    meta: {
+      role: 'Sole UI/UX Designer',
+      client: 'Clik Catalyst Agency & Imparable Tech Pvt Ltd',
+      timeline: 'Oct to Dec 2025, 3 months',
+      scope: 'Host side product, end to end',
+    },
+    sections: [
+      {
+        type: 'embed',
+        src: '/klenzaa-final.html',
+        title: 'A 0→1 platform where rental hosts manage cleaning across their properties and book trusted cleaners.',
+        height: '900px',
+      },
+    ],
+  },
+  {
     id: 'project-01',
     slug: 'planefold',
-    number: '01',
+    number: '02',
     title: 'Planefold',
     description: "Product strategy, a D2C website and a design system for Planefold’s new toy line.",
     year: '2026',
@@ -86,41 +121,6 @@ export const projects: Project[] = [
         type: 'embed',
         src: '/plixet-final.html',
         title: "Product strategy, a D2C website and a design system for Planefold’s new toy line.",
-      },
-    ],
-  },
-  {
-    id: 'project-02',
-    slug: 'klenzaa',
-    number: '02',
-    title: 'Klenzaa',
-    description: 'A 0→1 platform where rental hosts manage cleaning across their properties and book trusted cleaners.',
-    year: '2025',
-    categories: ['Freelance', 'Management platform + Marketplace'],
-    thumbnail: {
-      type: 'image',
-      src: '/images/klenzaa-thumbnail.png',
-      alt: 'Klenzaa project cover thumbnail',
-      aspectRatio: '16/9',
-    },
-    heroMedia: {
-      type: 'lottie',
-      src: '/images/klenzaaheromedia.json',
-      alt: 'Klenzaa hero animation',
-      aspectRatio: '16/9',
-    },
-    meta: {
-      role: 'Sole UI/UX Designer',
-      client: 'Clik Catalyst Agency & Imparable Tech Pvt Ltd',
-      timeline: 'Oct to Dec 2025, 3 months',
-      scope: 'Host side product, end to end',
-    },
-    sections: [
-      {
-        type: 'embed',
-        src: '/klenzaa-final.html',
-        title: 'A 0→1 platform where rental hosts manage cleaning across their properties and book trusted cleaners.',
-        height: '900px',
       },
     ],
   },

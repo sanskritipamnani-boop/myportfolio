@@ -10,8 +10,8 @@ import styles from './SelectedWork.module.css';
 type ViewMode = 'grid' | 'list';
 
 export default function SelectedWork() {
-  // List (the vertical stack) is the default; grid shows the 2×2 layout with the beaver card
-  const [view, setView] = useState<ViewMode>('list');
+  // Grid (2×2 with the beaver card) is the default; list is the original vertical stack
+  const [view, setView] = useState<ViewMode>('grid');
   const isGrid = view === 'grid';
 
   return (
