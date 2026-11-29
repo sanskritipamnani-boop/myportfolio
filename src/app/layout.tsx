@@ -2,12 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import LayoutWrapper from '@/components/layout/LayoutWrapper';
 import './globals.css';
 
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : 'http://localhost:3000';
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
   title: {
     default: 'Sanskriti Pamnani — Design Portfolio',
     template: '%s | Sanskriti Pamnani',
@@ -17,11 +12,6 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     siteName: 'Sanskriti Pamnani Portfolio',
-    title: 'Sanskriti Pamnani — Design Portfolio',
-    description: 'Product designer focused on interaction, systems, and the space between.',
-  },
-  twitter: {
-    card: 'summary_large_image',
   },
   icons: {
     icon: [
