@@ -1,0 +1,144 @@
+/* Sits right under the hero and runs straight into Selected Work (no full-screen gap) */
+.section {
+  width: 100%;
+  padding-top: clamp(4rem, 9vh, 7rem);
+  padding-bottom: clamp(2rem, 4.5vh, 3.5rem);
+}
+
+/* Same width and side margins as the Selected Work grid */
+.inner {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 3.75vw, 4rem);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.text {
+  flex: 1 1 auto;
+  max-width: 880px;
+}
+
+.lead {
+  margin: 0;
+  font-family: var(--font-dm-sans);
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.recent {
+  margin: clamp(1rem, 2vh, 1.5rem) 0 0;
+  font-family: var(--font-dm-sans);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  color: var(--color-text-secondary);
+}
+
+.recentLink {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.recentLink:hover {
+  text-decoration-color: var(--color-text-primary);
+}
+
+/* Marker highlight, same as the About page: wipes in from right to left */
+.highlight {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  background-color: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0.06em 0.22em;
+  border-radius: 6px;
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: right center;
+}
+
+.highlightOn {
+  animation: wipeRightToLeft 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+:global([data-theme='dark']) .highlightOn {
+  color: #000000;
+}
+
+.pink {
+  background-image: linear-gradient(to left, #f4d5d5, #f4d5d5);
+}
+
+.yellow {
+  background-image: linear-gradient(to left, #faeeda, #faeeda);
+}
+
+.green {
+  background-image: linear-gradient(to left, #e8f5d8, #e8f5d8);
+}
+
+.peach {
+  background-image: linear-gradient(to left, #faeeda, #faeeda);
+}
+
+.d0 { animation-delay: 0.3s; }
+.d1 { animation-delay: 0.65s; }
+.d2 { animation-delay: 1s; }
+.d3 { animation-delay: 1.35s; }
+
+@keyframes wipeRightToLeft {
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlightOn {
+    animation: none;
+    background-size: 100% 100%;
+  }
+}
+
+.photoWrap {
+  flex: 0 0 auto;
+  width: clamp(220px, 22vw, 320px);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+:global([data-theme='dark']) .photo {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* Phones and small tablets: photo on top, text below */
+@media (max-width: 860px) {
+  .inner {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 1.75rem;
+  }
+
+  .photoWrap {
+    width: clamp(150px, 40vw, 200px);
+  }
+
+  .lead {
+    font-size: clamp(1.25rem, 5.2vw, 1.6rem);
+  }
+}

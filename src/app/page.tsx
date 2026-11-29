@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Hero from '@/components/home/Hero';
+import HomeIntro from '@/components/home/HomeIntro';
 import SelectedWork from '@/components/home/SelectedWork';
 import Playground from '@/components/home/Playground';
 import AboutPreview from '@/components/home/AboutPreview';
@@ -67,6 +68,9 @@ export default function HomePage() {
         
         {/* Solid scrollable container wrapper that overlays and covers the fixed hero background */}
         <div className={styles.scrollableContent}>
+          {/* Short intro: first thing after the hero, runs straight into Selected Work */}
+          <HomeIntro />
+
           <section id="work-play-section" className={styles.contentSection}>
             <Container>
               <div className={`${styles.toggleWrapper} ${isToggleVisible ? styles.toggleVisible : ''}`}>
