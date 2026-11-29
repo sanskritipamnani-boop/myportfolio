@@ -2,7 +2,7 @@
 .section {
   width: 100%;
   padding-top: clamp(4rem, 9vh, 7rem);
-  padding-bottom: clamp(2rem, 4.5vh, 3.5rem);
+  padding-bottom: clamp(4.5rem, 11vh, 8rem); /* breathing room before Selected Work */
 }
 
 /* Same width and side margins as the Selected Work grid */
