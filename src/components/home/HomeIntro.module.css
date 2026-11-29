@@ -102,11 +102,17 @@
   overflow: hidden;
   border-radius: 20px;
   border: 1px solid var(--color-border);
-  background-color: #dcd9e2; /* same lavender grey as the photo backdrop, behind the doodle */
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-:global([data-theme='dark']) .frame {
+/* On hover the frame disappears, so the doodle sits straight on the page with no box behind it */
+.frame:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+:global([data-theme='dark']) .frame:not(:hover) {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
