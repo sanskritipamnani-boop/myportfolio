@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef } from 'react';
-import Link from 'next/link';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import styles from './HomeIntro.module.css';
 
@@ -31,13 +30,6 @@ export default function HomeIntro() {
             <mark className={hl('green', 'd2')}>clear flows, interfaces and design systems</mark>, and
             experiment with <mark className={hl('peach', 'd3')}>code and AI</mark> along the way.
           </p>
-          <p className={styles.recent}>
-            Most recently: a D2C e-commerce website for{' '}
-            <Link href="/work/planefold" className={styles.recentLink}>
-              Planefold
-            </Link>
-            .
-          </p>
         </motion.div>
 
         <motion.div
@@ -46,8 +38,13 @@ export default function HomeIntro() {
           animate={on ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/image_sans.png" alt="Sanskriti Pamnani" className={styles.photo} />
+          {/* Photo; on hover it swaps to the pixel doodle in the same frame */}
+          <div className={styles.frame}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/image_sans.png" alt="Sanskriti Pamnani" className={styles.photo} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/doodleme.png" alt="" aria-hidden="true" className={styles.doodle} />
+          </div>
         </motion.div>
       </div>
     </section>
