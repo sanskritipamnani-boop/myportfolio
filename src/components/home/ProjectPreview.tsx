@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import PixelatedThumbnail from '@/components/shared/PixelatedThumbnail';
+import HoverPreviewCover from './HoverPreviewCover';
 import type { Project } from '@/data/projects';
 import styles from './ProjectPreview.module.css';
 
@@ -42,13 +42,12 @@ export default function ProjectPreview({ project, index, variant = 'row' }: Proj
           onPointerLeave={() => setShowCursorTip(false)}
         >
           <div className={styles.mediaWrapper}>
-            <PixelatedThumbnail
-              src={project.thumbnail.src}
+            <HoverPreviewCover
+              thumbnail={project.thumbnail}
+              preview={project.heroMedia}
+              active={showCursorTip}
               alt={project.thumbnail.alt || project.title}
               priority={index === 0}
-              className={styles.media}
-              objectPosition={project.thumbnail.objectPosition}
-              transform={project.thumbnail.transform}
             />
           </div>
 
