@@ -12,6 +12,16 @@
   z-index: 10;
 }
 
+/* Desktop: Selected Work is a sheet that slides up over the pinned intro */
+@media (min-width: 861px) {
+  .contentSection {
+    background-color: var(--color-bg);
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.06);
+    padding-top: var(--space-4);
+  }
+}
+
 .toggleWrapper {
   position: fixed;
   bottom: 32px; /* Floating 32px above the bottom of the viewport */
@@ -46,4 +56,8 @@
   .toggleVisible {
     transform: translateX(-50%) translateY(0);
   }
+}
+
+.introStack {
+  position: relative;
 }

@@ -68,7 +68,8 @@ export default function HomePage() {
         
         {/* Solid scrollable container wrapper that overlays and covers the fixed hero background */}
         <div className={styles.scrollableContent}>
-          {/* Short intro: first thing after the hero, runs straight into Selected Work */}
+          {/* Intro stays pinned (desktop) while Selected Work slides up over it; the wrapper ends the pin there */}
+          <div className={styles.introStack}>
           <HomeIntro />
 
           <section id="work-play-section" className={styles.contentSection}>
@@ -88,6 +89,7 @@ export default function HomePage() {
               </div>
             )}
           </section>
+          </div>
 
           {activeTab === 'work' && <AboutPreview />}
         </div>

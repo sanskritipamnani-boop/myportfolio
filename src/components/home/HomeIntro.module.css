@@ -142,3 +142,13 @@
     font-size: clamp(1.25rem, 5.2vw, 1.6rem);
   }
 }
+
+/* Desktop: the intro stays pinned while Selected Work slides up over it
+   (same layered feel as the hero). Phones scroll normally, since the intro is taller there. */
+@media (min-width: 861px) {
+  .section {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 0;
+  }
+}
