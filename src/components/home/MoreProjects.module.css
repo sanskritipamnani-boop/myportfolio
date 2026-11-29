@@ -9,9 +9,9 @@
 .header {
   margin-bottom: var(--space-8);
   width: 100%;
-  max-width: 1600px;
+  max-width: 1920px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 5rem); /* matches the Selected Work grid */
+  padding-inline: clamp(1rem, 2vw, 2.5rem); /* matches the Selected Work grid */
   box-sizing: border-box;
   display: flex;
   justify-content: flex-start;
@@ -36,9 +36,9 @@
   display: flex;
   gap: 2rem;
   width: 100%;
-  max-width: 1600px;
+  max-width: 1920px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 5rem); /* matches the Selected Work grid */
+  padding-inline: clamp(1rem, 2vw, 2.5rem); /* matches the Selected Work grid */
   box-sizing: border-box;
   align-items: flex-start;
 }
