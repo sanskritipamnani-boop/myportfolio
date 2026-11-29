@@ -8,10 +8,10 @@
 .header {
   position: relative;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start; /* left-aligned, like More Projects */
   align-items: center;
-  text-align: center;
-  padding-inline: 96px; /* keeps the centred heading clear of the switch */
+  text-align: left;
+  padding-inline: 0 96px; /* keeps the heading clear of the switch on the right */
   margin-bottom: var(--space-8); /* 32px spacing before the projects list begins */
   width: 100%;
 }
@@ -25,7 +25,7 @@
   margin: 0;
   line-height: var(--leading-none);
   color: var(--color-text-primary);
-  text-align: center;
+  text-align: left;
 }
 
 .sectionLabel {
